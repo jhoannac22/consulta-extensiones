@@ -1,5 +1,6 @@
 <div>
-    <h1 class="text-2xl font-semibold text-ink">Usuarios</h1>
+    <x-settings-tabs />
+    <h1 class="mt-6 text-2xl font-semibold text-ink">Usuarios</h1>
     <p class="mt-2 text-sm text-slate-600">Las cuentas locales usan correo y contraseña. Las cuentas de Active Directory deben existir aquí con su usuario de red y un rol.</p>
     @error('name') <p class="mt-4 text-sm text-red-700">{{ $message }}</p> @enderror
     @error('active') <p class="mt-2 text-sm text-red-700">{{ $message }}</p> @enderror

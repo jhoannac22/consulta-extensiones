@@ -5,13 +5,13 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Livewire\Admin\ActiveDirectorySettings;
 use App\Livewire\Admin\AuditLog;
 use App\Livewire\Admin\ExtensionManager;
-use App\Livewire\Admin\Home;
 use App\Livewire\Admin\MailSettings;
 use App\Livewire\Admin\RoleManager;
 use App\Livewire\Admin\RrhhConnection;
 use App\Livewire\Admin\SyncHistory;
 use App\Livewire\Admin\UserManager;
 use App\Livewire\DirectoryBrowser;
+use App\Support\AdminNavigation;
 use App\Support\PermissionName;
 use Illuminate\Support\Facades\Route;
 
@@ -35,7 +35,8 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function (): void {
-    Route::get('/', Home::class)->name('home');
+    Route::get('/', fn () => redirect(AdminNavigation::landingUrl(request()->user()) ?? route('directory')))
+        ->name('home');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::middleware('permission:'.PermissionName::SettingsRrhh)->group(function (): void {

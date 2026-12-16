@@ -20,22 +20,32 @@ class AdminAccessTest extends TestCase
         $this->get(route('admin.home'))->assertRedirect(route('login'));
     }
 
-    public function test_configuration_catalog_groups_rrhh_mail_directory_and_sync(): void
+    public function test_sidebar_shows_only_configuration_roles_and_audit_and_tabs_group_settings(): void
     {
         $admin = $this->userWithRole(RoleName::Administrator);
 
         $this->actingAs($admin)
-            ->get(route('admin.home'))
+            ->get(route('admin.settings.mail'))
             ->assertOk()
-            ->assertSeeInOrder(['Configuración', 'API RRHH', 'Correo', 'Active Directory', 'Sincronización']);
+            ->assertSeeInOrder(['Configuración', 'Roles y Permisos', 'Bitácora'])
+            ->assertSeeInOrder(['API RRHH', 'Correo', 'Active Directory', 'Sincronización', 'Usuarios'])
+            ->assertDontSee('>Inicio<', false)
+            ->assertDontSee('>Extensiones<', false);
 
         $manager = $this->userWithRole(RoleName::ExtensionManager);
 
         $this->actingAs($manager)
-            ->get(route('admin.home'))
+            ->get(route('admin.sync'))
             ->assertOk()
-            ->assertSeeInOrder(['Configuración', 'Sincronización'])
+            ->assertSee('Sincronización')
             ->assertDontSee('API RRHH');
+    }
+
+    public function test_admin_root_redirects_to_first_available_section(): void
+    {
+        $admin = $this->userWithRole(RoleName::Administrator);
+
+        $this->actingAs($admin)->get(route('admin.home'))->assertRedirect(route('admin.settings.rrhh'));
     }
 
     public function test_extension_manager_cannot_open_configuration_or_roles(): void
