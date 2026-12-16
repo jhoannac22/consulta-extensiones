@@ -6,7 +6,7 @@
         <title>Restablecer contraseña</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+    <body class="min-h-screen bg-surface text-slate-900 antialiased">
         <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
             <h1 class="text-2xl font-semibold text-ink">Recuperar acceso local</h1>
             @if (session('status'))

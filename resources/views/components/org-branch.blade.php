@@ -4,7 +4,7 @@
     <button
         type="button"
         wire:click="selectUnit({{ $node['id'] }})"
-        class="w-full rounded-lg px-3 py-2 text-left text-sm {{ (int) $selected === (int) $node['id'] ? 'bg-brand text-white' : 'bg-white text-slate-800 hover:bg-slate-100' }}"
+        class="w-full rounded-lg border px-3 py-2 text-left text-sm {{ (int) $selected === (int) $node['id'] ? 'border-brand bg-brand text-white shadow-sm' : 'border-slate-200/80 bg-white text-slate-800 hover:border-brand/30 hover:bg-brand-soft/50' }}"
     >
         <span class="block text-[11px] uppercase tracking-wide {{ (int) $selected === (int) $node['id'] ? 'text-white/80' : 'text-slate-500' }}">{{ $node['type'] }}</span>
         {{ $node['name'] }}

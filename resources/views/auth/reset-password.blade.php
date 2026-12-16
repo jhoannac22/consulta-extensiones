@@ -6,7 +6,7 @@
         <title>Nueva contraseña</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+    <body class="min-h-screen bg-surface text-slate-900 antialiased">
         <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
             <h1 class="text-2xl font-semibold text-ink">Nueva contraseña</h1>
             <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
