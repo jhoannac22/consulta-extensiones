@@ -83,4 +83,28 @@ class DirectoryBrowserTest extends TestCase
             ->assertSee('Ana López')
             ->assertSee('Dirección General');
     }
+
+    public function test_home_lists_all_active_employees_without_searching(): void
+    {
+        Employee::factory()->create(['full_name' => 'Ana López']);
+        Employee::factory()->create(['full_name' => 'Bruno Pérez']);
+        Employee::factory()->inactive()->create(['full_name' => 'Persona inactiva']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder(['Nombre', 'Puesto', 'Dirección', 'Dependencia', 'Extensión', 'Ana López', 'Bruno Pérez'])
+            ->assertSee('2 personas')
+            ->assertDontSee('Persona inactiva');
+    }
+
+    public function test_search_filters_the_full_listing(): void
+    {
+        Employee::factory()->create(['full_name' => 'Ana López']);
+        Employee::factory()->create(['full_name' => 'Bruno Pérez']);
+
+        Livewire::test(DirectoryBrowser::class)
+            ->set('search', 'Bruno')
+            ->assertSee('Bruno Pérez')
+            ->assertDontSee('Ana López');
+    }
 }

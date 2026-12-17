@@ -16,11 +16,11 @@
             <label class="relative mt-4 block">
                 <span class="sr-only">Buscar</span>
                 <svg class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                <input wire:model.live.debounce.300ms="search" type="search" placeholder="Nombre, puesto o extensión" class="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm shadow-sm outline-none placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/10">
+                <input wire:model.live.debounce.300ms="search" type="search" placeholder="Filtrar por nombre, puesto o extensión" class="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm shadow-sm outline-none placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/10">
             </label>
         @endif
 
-        <div class="mt-6 grid gap-6 lg:grid-cols-[18rem_1fr]">
+        <div class="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
             @if ($view === 'tree')
                 <div class="space-y-2">
                     @forelse ($tree as $node)
@@ -31,17 +31,12 @@
                 </div>
             @endif
 
-            <div class="{{ $view === 'search' ? 'lg:col-span-2' : '' }}">
-                @if ($hint)
-                    <p class="text-sm text-slate-600">{{ $hint }}</p>
-                @elseif ($employees !== null && $employees->isEmpty())
-                    <p class="text-sm text-slate-600">No hay empleados que coincidan con la búsqueda.</p>
-                @elseif ($employees !== null)
-                    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                        @foreach ($employees as $employee)
-                            <x-employee-card :employee="$employee" />
-                        @endforeach
-                    </div>
+            <div class="min-w-0 {{ $view === 'search' ? 'lg:col-span-2' : '' }}">
+                @if ($employees->isEmpty())
+                    <p class="rounded-xl border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-600 shadow-card">No hay empleados que coincidan con la búsqueda.</p>
+                @else
+                    <p class="mb-3 text-sm text-slate-500" aria-live="polite">{{ $employees->total() }} {{ $employees->total() === 1 ? 'persona' : 'personas' }}</p>
+                    <x-employee-table :employees="$employees" />
                     <div class="mt-6">{{ $employees->links() }}</div>
                 @endif
             </div>

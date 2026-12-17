@@ -58,28 +58,21 @@ class DirectoryBrowser extends Component
         $throttled = $this->throttled();
         $synced = SyncRun::query()->where('status', 'success')->exists();
         $employees = null;
-        $hint = null;
 
-        if (! $throttled && $this->view === 'search') {
-            $term = trim($this->search);
+        if (! $throttled) {
+            $query = Employee::query()->active()->orderBy('full_name');
 
-            if (mb_strlen($term) < 2) {
-                $hint = 'Escriba al menos dos caracteres para buscar por nombre, puesto o extensión.';
-            } else {
-                $employees = Employee::query()->active()->matching($term)->orderBy('full_name')->paginate(12);
+            if ($this->view === 'search') {
+                $term = trim($this->search);
+
+                if ($term !== '') {
+                    $query->matching($term);
+                }
+            } elseif ($this->unitId !== null) {
+                $query->whereIn('organizational_unit_id', $this->unitIds($this->unitId));
             }
-        }
 
-        if (! $throttled && $this->view === 'tree') {
-            if ($this->unitId === null) {
-                $hint = 'Seleccione una dirección, unidad, departamento o sección.';
-            } else {
-                $employees = Employee::query()
-                    ->active()
-                    ->whereIn('organizational_unit_id', $this->unitIds($this->unitId))
-                    ->orderBy('full_name')
-                    ->paginate(12);
-            }
+            $employees = $query->paginate(25);
         }
 
         return view('livewire.directory-browser', [
@@ -87,7 +80,6 @@ class DirectoryBrowser extends Component
             'tree' => $this->view === 'tree' ? $this->tree() : [],
             'throttled' => $throttled,
             'synced' => $synced || Employee::query()->active()->exists(),
-            'hint' => $hint,
         ]);
     }
 
